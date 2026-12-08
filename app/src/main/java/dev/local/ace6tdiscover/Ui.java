@@ -7,8 +7,8 @@ final class Ui {
     View wallpaper(View content){FrameLayout layers=new FrameLayout(c);layers.setBackgroundColor(bg);ImageView picture=new ImageView(c);picture.setImageResource(R.drawable.maid_background);picture.setScaleType(ImageView.ScaleType.CENTER_CROP);picture.setRenderEffect(RenderEffect.createBlurEffect(d(12),d(12),Shader.TileMode.MIRROR));layers.addView(picture,new FrameLayout.LayoutParams(-1,-1));View shade=new View(c);GradientDrawable tint=new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM,dark?new int[]{0xb8101118,0xa8101118,0xd2101118}:new int[]{0xd9f8f7fa,0xc7f8f7fa,0xe5f8f7fa});shade.setBackground(tint);layers.addView(shade,new FrameLayout.LayoutParams(-1,-1));layers.addView(content,new FrameLayout.LayoutParams(-1,-1));return layers;}
     int d(float n){return Math.round(n*c.getResources().getDisplayMetrics().density);}
     GradientDrawable round(int color,int radius){GradientDrawable g=new GradientDrawable();g.setColor(color);g.setCornerRadius(d(radius));return g;}
-    LinearLayout column(){LinearLayout l=new LinearLayout(c);l.setOrientation(1);return l;}
-    LinearLayout row(){LinearLayout l=new LinearLayout(c);l.setOrientation(0);l.setGravity(Gravity.CENTER_VERTICAL);return l;}
+    LinearLayout column(){LinearLayout l=new LinearLayout(c);l.setOrientation(LinearLayout.VERTICAL);return l;}
+    LinearLayout row(){LinearLayout l=new LinearLayout(c);l.setOrientation(LinearLayout.HORIZONTAL);l.setGravity(Gravity.CENTER_VERTICAL);return l;}
     TextView text(String s,int size,int color,boolean bold){TextView t=new TextView(c);t.setText(s);t.setTextSize(size);t.setTextColor(color);t.setTypeface(Typeface.create("sans-serif",bold?Typeface.BOLD:Typeface.NORMAL));t.setLineSpacing(d(2),1);return t;}
     void add(LinearLayout p,View v,int bottom){LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(-1,-2);lp.bottomMargin=d(bottom);p.addView(v,lp);}
     LinearLayout card(){LinearLayout l=column();l.setPadding(d(20),d(19),d(20),d(19));GradientDrawable glass=round(surface,26);glass.setStroke(d(1),dark?0x18ffffff:0x8cffffff);l.setBackground(glass);return l;}

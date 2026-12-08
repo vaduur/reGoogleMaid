@@ -11,6 +11,8 @@ public final class StatusProvider extends ContentProvider {
         if(!"status".equals(method))throw new IllegalArgumentException("Read-only status");
         android.content.SharedPreferences p=getContext().getSharedPreferences("state",0);
         Bundle out=new Bundle();out.putString("status",p.getString("status","Not started"));
+        out.putString("discoverBlockedReason",FixData.discoverBlockReason(getContext()));
+        String shizuku=p.getString("discover17Last","");out.putString("discover17Last",shizuku.substring(0,Math.min(shizuku.length(),6000)));
         out.putBoolean("auto",p.getBoolean("auto",false));out.putBoolean("paired",p.getBoolean("paired",false));
         out.putInt("restores",p.getInt("restores",0));
         android.content.SharedPreferences w=getContext().getSharedPreferences("wizard",0);

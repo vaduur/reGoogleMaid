@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<extend_features>
+    <app_feature name="com.oplus.aicall.call_translate" />
+    <app_feature name="com.android.launcher.CN_VERSION" args="boolean:false" />
+    <app_feature name="com.android.launcher.OVERLAY_GOOGLE_DISCOVER" args="boolean:true" />
+</extend_features>

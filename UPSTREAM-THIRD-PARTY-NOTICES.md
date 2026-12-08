@@ -1,5 +1,12 @@
 # Third-party notices
 
+re:GoogleMaid 1.1 directly uses `dev.rikka.shizuku:api:13.1.5` and
+`dev.rikka.shizuku:provider:13.1.5` for the ColorOS 17 Discover connection.
+Upstream: https://github.com/RikkaApps/Shizuku-API, copyright RikkaW, MIT.
+The license is bundled at `app/src/main/assets/LICENSE-Shizuku.txt` and displayed
+in the application's license screen. The notices below also describe the
+bundled ColorGoogle upstream source and its dependencies.
+
 This file records direct libraries/assets intentionally used by the v16 source.
 It is not a substitute for the license text files bundled with the project.
 

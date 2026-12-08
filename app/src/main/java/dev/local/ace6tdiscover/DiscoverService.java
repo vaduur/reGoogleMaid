@@ -56,6 +56,9 @@ public final class DiscoverService extends Service {
             setStatus("Открой «Сопряжение с помощью кода» и введи код в уведомлении re:GoogleMaid"); discover(true);
             int token = generation; main.postDelayed(() -> { if (generation==token && pairing) { pairing=false; stopDiscovery(); setStatus("Время сопряжения истекло"); if (!automatic()) stopSelf(); } },180000);
         } else if ("restore".equals(action) || automatic()) {
+            if(FixData.discover17(this)){setStatus("ColorOS 17: открой шаг Discover и восстанови через Shizuku.");stopSelf();return START_NOT_STICKY;}
+            String blocked=FixData.discoverBlockReason(this);
+            if(!blocked.isEmpty()) { setStatus(blocked); stopSelf(); return START_NOT_STICKY; }
             if (!getSharedPreferences("state",0).getBoolean("paired",false)) { setStatus("Сначала выполни сопряжение"); stopSelf(); }
             else { cancel(); failures=0; pairing=false; discover(false); }
         } else stopSelf();

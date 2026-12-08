@@ -6,8 +6,9 @@ native_bound() {
     dumpsys activity services com.google.android.googlequicksearchbox | grep 'DrawerOverlayService c:com.android.launcher' >/dev/null
 }
 if native_bound; then echo NATIVE_ALREADY_ACTIVE; exit 0; fi
+[ "$(getprop ro.build.version.sdk)" = 36 ] || { echo ERROR_UNSUPPORTED_ANDROID_FEATURE_PROVIDER; exit 1; }
 [ "$(getprop ro.product.model)" = PLR110 ] || { echo ERROR_UNREVIEWED_MODEL; exit 1; }
-version=$(dumpsys package com.android.launcher | sed -n 's/.*versionCode=\([0-9]*\).*/\1/p' | head -n 1)
+version=$(dumpsys package com.android.launcher | sed -n 's/.*versionCode=\([0-9]*\).*/\1/p' | sed -n '1p')
 [ "$version" = 160060017 ] || { echo ERROR_UNREVIEWED_LAUNCHER; exit 1; }
 dumpsys package "$package" | grep 'User 0:' | grep -q 'enabled=0 ' || { echo ERROR_APPPLATFORM_NOT_DEFAULT; exit 1; }
 settings put secure assistant_screen_type 2 || exit 1

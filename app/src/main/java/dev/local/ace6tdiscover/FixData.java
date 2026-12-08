@@ -33,7 +33,18 @@ final class FixData {
     static boolean installed(Context c,String p){try{return c.getPackageManager().getApplicationInfo(p,0).enabled;}catch(Exception e){return false;}}
     static String version(Context c,String p){try{return c.getPackageManager().getPackageInfo(p,0).versionName;}catch(Exception e){return "не установлено";}}
     static boolean trustedEngine(Context c){try{PackageInfo pi=c.getPackageManager().getPackageInfo(ENGINE,PackageManager.GET_SIGNING_CERTIFICATES);if(pi.getLongVersionCode()!=16030000L||pi.signingInfo==null)return false;for(Signature s:pi.signingInfo.getApkContentsSigners()){String hash=HexFormat.of().formatHex(java.security.MessageDigest.getInstance("SHA-256").digest(s.toByteArray()));if(hash.equals("e52320218f36db099e6971b0070bba40eec451c1a69f634bb073be26a81f236e"))return true;}return false;}catch(Exception e){return false;}}
-    static boolean supportedDiscover(Context c){try{return "PLR110".equals(android.os.Build.MODEL)&&c.getPackageManager().getPackageInfo("com.android.launcher",0).getLongVersionCode()==160060017L;}catch(Exception e){return false;}}
+    static String discoverBlockReason(Context c){
+        if(discover17(c))return "";
+        ProviderInfo provider=c.getPackageManager().resolveContentProvider("com.oplus.customize.coreapp.configmanager.configprovider.AppFeatureProvider",0);
+        if(provider!=null&&"android".equals(provider.packageName))return "Источник региональных флагов перенесён в системный процесс Android. На этой прошивке отключение AppPlatform не включает Discover. Рабочий способ без root пока не найден; повторное сопряжение это не исправит.";
+        if(android.os.Build.VERSION.SDK_INT!=36)return "Эта версия Android не поддерживает проверенный способ восстановления. Проверка состояния панели доступна; отключение AppPlatform заблокировано.";
+        try{
+            if("PLR110".equals(android.os.Build.MODEL)&&c.getPackageManager().getPackageInfo("com.android.launcher",0).getLongVersionCode()==160060017L&&provider!=null&&"com.oplus.appplatform".equals(provider.packageName))return "";
+        }catch(Exception ignored){}
+        return "Автоматический метод проверен только на Ace 6T PLR110, Android 16 и лаунчере 16.6.17 с источником флагов в AppPlatform. Эта конфигурация не подтверждена.";
+    }
+    static boolean supportedDiscover(Context c){return discoverBlockReason(c).isEmpty();}
+    static boolean discover17(Context c){try{return "PLR110".equals(android.os.Build.MODEL)&&android.os.Build.VERSION.SDK_INT==37&&"PLR110_17.0.1.200(CN01)".equals(android.os.Build.DISPLAY)&&c.getPackageManager().getPackageInfo("com.android.launcher",0).getLongVersionCode()==170050005L;}catch(Exception e){return false;}}
     static boolean allowedGoogle(String p){for(GoogleApp a:APPS)if(a.pkg.equals(p))return true;return false;}
     static List<Permission> permissions(Context c,String pkg){
         if(!allowedGoogle(pkg))throw new IllegalArgumentException("Google app required");List<Permission> out=new ArrayList<>();
