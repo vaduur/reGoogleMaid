@@ -1,5 +1,5 @@
 #!/system/bin/sh
-# GPL-3.0-only. Verified PLR110 / ColorOS 17.0.1.200 / launcher 17.5.5.
+# GPL-3.0-only. PLR110; runtime feature-table checks, no firmware version pin.
 # No installation commit, package disabling, data clearing or firmware writes.
 set -u
 work=/data/local/tmp/regooglemaid-discover17
@@ -32,10 +32,6 @@ fi
 [ "$(id -u)" = 2000 ] || { echo ERROR_SHIZUKU_SHELL_REQUIRED; exit 1; }
 if native_bound; then echo NATIVE_ALREADY_ACTIVE; exit 0; fi
 [ "$(getprop ro.product.model)" = PLR110 ] || { echo ERROR_UNREVIEWED_MODEL; exit 1; }
-[ "$(getprop ro.build.version.sdk)" = 37 ] || { echo ERROR_UNREVIEWED_ANDROID; exit 1; }
-[ "$(getprop ro.build.display.id)" = 'PLR110_17.0.1.200(CN01)' ] || { echo ERROR_UNREVIEWED_FIRMWARE; exit 1; }
-version=$(dumpsys package com.android.launcher | sed -n 's/.*versionCode=\([0-9]*\).*/\1/p' | sed -n '1p')
-[ "$version" = 170050005 ] || { echo ERROR_UNREVIEWED_LAUNCHER; exit 1; }
 if dumpsys window policy | grep 'showing=true' >/dev/null; then echo ERROR_UNLOCK_HOME_FIRST; exit 1; fi
 timeout 8s dumpsys activity provider com.oplus.customize.appfeature.configprovider.AppFeatureProvider | grep 'ActionFolder action_featureId countrySwitch_0:CN$' >/dev/null || { echo ERROR_UNEXPECTED_COUNTRY_CONFIGURATION; exit 1; }
 mkdir "$work/lock" 2>/dev/null || { echo ERROR_TRANSACTION_LOCKED; exit 1; }

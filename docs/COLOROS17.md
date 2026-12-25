@@ -1,5 +1,9 @@
 # ColorOS 17 / Discover investigation
 
+## Version 1.2 — confirmed on the updated firmware
+
+The owner confirmed restoration on PLR110_17.0.2.300(CN01), launcher 17.6.4 / 170060004. The Shizuku section and restore/check buttons are now always visible, including when Shizuku is stopped or permission is missing. Exact Android SDK, firmware and launcher version pins were removed from the Shizuku transaction. Model PLR110, original-CN checks, unrelated-feature comparison and rollback remain. Compatibility is determined at runtime; future firmware changes may still require adaptation. ColorOS 16's older method remains available separately on its supported configuration.
+
 ## Working result — version 1.1, 2026-12-08
 
 **Native Discover was restored through running Shizuku and confirmed by the phone owner.** The Google DrawerOverlayService is bound by the stock launcher; swiping displays the integrated feed. This supersedes the earlier diagnostics-only result below.

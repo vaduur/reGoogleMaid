@@ -20,7 +20,7 @@ final class ShizukuDiscover {
     static void request(){if(Shizuku.pingBinder())Shizuku.requestPermission(17);}
     static void run(Context context,boolean restore,Consumer<String> result){
         if(!ready()){result.accept("ERROR "+status());return;}
-        var args=new Shizuku.UserServiceArgs(new ComponentName(context,DiscoverUserService.class)).daemon(false).processNameSuffix("maid_discover").debuggable(false).version(14);
+        var args=new Shizuku.UserServiceArgs(new ComponentName(context,DiscoverUserService.class)).daemon(false).processNameSuffix("maid_discover").debuggable(false).version(15);
         AtomicBoolean done=new AtomicBoolean();
         String apk=context.getApplicationInfo().sourceDir;
         class Connection implements ServiceConnection {

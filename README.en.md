@@ -2,7 +2,7 @@
 
 [Русский](README.md) · [English](README.en.md)
 
-**ColorOS 17 / version 1.1:** native Discover restoration was tested and confirmed by the owner on Ace 6T PLR110, firmware `17.0.1.200(CN01)`, launcher `17.5.5`. In the Discover step, start Shizuku in ADB mode, grant re:GoogleMaid access, and run restoration. The original feature table is restored automatically. This ColorOS 17 action is currently manual; Shizuku must be running after a reboot. [Verification](docs/COLOROS17.md).
+**Version 1.2:** the Shizuku section and Discover restoration button no longer disappear after ColorOS updates. Exact firmware and launcher version restrictions were removed; runtime feature checks and restoration of the original flags remain. The owner confirmed operation on Ace 6T PLR110, firmware `17.0.2.300(CN01)`, launcher `17.6.4`. Restoration remains manual through Shizuku in ADB mode. [Verification](docs/COLOROS17.md).
 
 A step-by-step setup wizard for Chinese ColorOS devices using Google services. It provides nine setup steps, state checks, and separate confirmation before applying changes.
 
@@ -15,13 +15,13 @@ The app currently has a Russian-language interface. This page provides an Englis
 ## Compatibility
 
 - **ColorOS 16 / Android 16:** OnePlus Ace 6T PLR110, stock launcher **16.6.17**.
-- **ColorOS 17 / Android 17:** the same PLR110, firmware **17.0.1.200(CN01)**, stock launcher **17.5.5**. Discover restoration through Shizuku was tested; other features were not separately reverified on the new OS.
-- ColorOS 16 background restoration remains restricted to that model and launcher 16.6.17. ColorOS 17.0.1.200 / launcher 17.5.5 uses a separate manual Shizuku action. Other builds and work profiles have not been tested.
+- **ColorOS 17 / Android 17:** the same PLR110; confirmed on firmware **17.0.1.200(CN01)** / launcher **17.5.5** and **17.0.2.300(CN01)** / **17.6.4**. Discover restoration through Shizuku was tested; other features were not separately reverified on the new OS.
+- The Shizuku section is visible on all firmware and launcher versions. Restoration checks the configuration at runtime and remains restricted to model PLR110. Menu visibility does not guarantee compatibility with every future ColorOS change. ColorOS 16 background restoration remains restricted to its previously tested configuration.
 - Google services are required. Existing local ADB actions need Wi-Fi and wireless debugging; the new Discover action uses running Shizuku in ADB mode.
 
 ## Discover on ColorOS 17
 
-1. Install APK **1.1** over the previous version to retain settings.
+1. Install APK **1.2** over the previous version to retain settings.
 2. Start [Shizuku](https://shizuku.rikka.app/) through ADB or wireless debugging, without root.
 3. Open **step 03 → Discover** in re:GoogleMaid, tap **«Разрешить доступ Shizuku»** (allow Shizuku access), and approve the request.
 4. Tap **«Восстановить встроенный Discover»** (restore native Discover). The launcher restarts without clearing its layout.
